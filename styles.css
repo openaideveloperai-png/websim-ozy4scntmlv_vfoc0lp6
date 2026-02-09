@@ -1,0 +1,1159 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.captcha-container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.captcha-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.captcha-header h2 {
+    color: #333;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.challenge-container {
+    margin-bottom: 25px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.challenge-question {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+}
+
+.image-item {
+    aspect-ratio: 1;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-item:hover {
+    border-color: #667eea;
+    transform: scale(1.05);
+}
+
+.image-item.selected {
+    border-color: #4CAF50;
+    background-color: #e8f5e8;
+}
+
+.image-item::after {
+    content: '✓';
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #4CAF50;
+    color: white;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-item.selected::after {
+    opacity: 1;
+}
+
+.math-challenge {
+    font-size: 32px;
+    color: #333;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.math-input {
+    font-size: 24px;
+    padding: 10px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    text-align: center;
+    width: 120px;
+    transition: border-color 0.3s ease;
+}
+
+.math-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.drag-challenge {
+    width: 100%;
+    height: 150px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.draggable {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: #667eea;
+    border-radius: 50%;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+}
+
+.draggable:active {
+    cursor: grabbing;
+}
+
+.drop-zone {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 60px;
+    border: 3px dashed #999;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+}
+
+.drop-zone.active {
+    border-color: #4CAF50;
+    background-color: #e8f5e8;
+}
+
+.captcha-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.verify-btn, .refresh-btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.verify-btn {
+    background: #4CAF50;
+    color: white;
+}
+
+.verify-btn:hover {
+    background: #45a049;
+}
+
+.refresh-btn {
+    background: #f0f0f0;
+    color: #666;
+}
+
+.refresh-btn:hover {
+    background: #e0e0e0;
+}
+
+.result-message {
+    text-align: center;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.result-message.show {
+    opacity: 1;
+}
+
+.result-message.success {
+    background: #e8f5e8;
+    color: #2e7d32;
+}
+
+.result-message.error {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.geometry-dash-challenge {
+    text-align: center;
+    padding: 20px;
+}
+
+.demon-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.demon-icon {
+    font-size: 48px;
+}
+
+.demon-text {
+    text-align: left;
+}
+
+.demon-text strong {
+    font-size: 20px;
+    color: #333;
+}
+
+.demon-text small {
+    color: #666;
+    font-size: 14px;
+}
+
+.accept-demon-btn {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.accept-demon-btn:hover {
+    transform: scale(1.05);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+
+.modal-content h3 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.geometry-dash-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.start-share-btn, .complete-btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.start-share-btn {
+    background: #4CAF50;
+    color: white;
+}
+
+.complete-btn {
+    background: #2196F3;
+    color: white;
+}
+
+.share-status {
+    color: #4CAF50;
+    font-weight: 500;
+}
+
+.share-status.hidden {
+    display: none;
+}
+
+.gd-timer {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+    margin: 15px 0;
+    font-family: monospace;
+}
+
+.gd-instructions {
+    font-size: 14px;
+    color: #666;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.gd-instructions p {
+    margin: 8px 0;
+    line-height: 1.4;
+}
+
+.complete-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #ccc !important;
+}
+
+.ping-pong-game {
+    text-align: center;
+}
+
+#pong-canvas {
+    border: 2px solid #333;
+    border-radius: 8px;
+    background: #000;
+    margin-bottom: 15px;
+}
+
+.pong-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.pong-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.start-pong-btn, .pong-instructions-btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.start-pong-btn {
+    background: #4CAF50;
+    color: white;
+}
+
+.pong-instructions-btn {
+    background: #2196F3;
+    color: white;
+}
+
+.pong-instructions {
+    font-size: 14px;
+    color: #666;
+    background: #f5f5f5;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.pong-instructions.hidden {
+    display: none;
+}
+
+.clicker-game {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.clicker-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.clicks-display {
+    color: #4CAF50;
+}
+
+.multiplier-display {
+    color: #2196F3;
+}
+
+.click-btn {
+    width: 100%;
+    padding: 20px;
+    font-size: 20px;
+    font-weight: 600;
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    margin-bottom: 15px;
+}
+
+.click-btn:active {
+    transform: scale(0.95);
+}
+
+.upgrade-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    background: #f0f0f0;
+    color: #333;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.upgrade-btn:hover:not(:disabled) {
+    background: #e0e0e0;
+}
+
+.upgrade-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #f0f0f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    transition: width 0.3s ease;
+}
+
+.target-display {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+.speech-challenge {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.speech-status {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 15px;
+    min-height: 24px;
+}
+
+.current-word {
+    font-size: 32px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+    min-height: 40px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.mistakes-counter {
+    color: #ff6b6b;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.start-speech-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.start-speech-btn:active {
+    transform: scale(0.95);
+}
+
+.moving-cookie-container {
+    width: 350px;
+    height: 250px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.moving-cookie {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    user-select: none;
+}
+
+.moving-cookie:hover {
+    transform: scale(1.1);
+}
+
+.cookie-stats {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 16px;
+    color: #666;
+}
+
+.eating-challenge {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.nugget-container {
+    width: 300px;
+    height: 200px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto 20px;
+}
+
+.nugget {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    user-select: none;
+}
+
+.bite {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    animation: biteAnimation 0.8s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.eating-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.eat-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    background: linear-gradient(45deg, #ff9800, #f57c00);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.eat-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+.eat-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@keyframes biteAnimation {
+    0% { transform: scale(0.5) rotate(-20deg); opacity: 0; }
+    50% { transform: scale(1.2) rotate(10deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 0; }
+}
+
+.roblox-simulator {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.simulator-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.roblox-icon {
+    font-size: 48px;
+}
+
+.simulator-title {
+    text-align: left;
+}
+
+.simulator-title strong {
+    font-size: 20px;
+    color: #333;
+}
+
+.simulator-title small {
+    color: #666;
+    font-size: 14px;
+}
+
+.basement-area {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.kids-counter {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.basement-visual {
+    transition: transform 0.2s ease;
+}
+
+.basement-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.kids-running {
+    font-size: 32px;
+    animation: kidsRunning 2s infinite;
+}
+
+.collector-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.collect-btn, .auto-btn, .expand-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.collect-btn {
+    background: linear-gradient(45deg, #e74c3c, #c0392b);
+    color: white;
+}
+
+.auto-btn {
+    background: #95a5a6;
+    color: white;
+}
+
+.expand-btn {
+    background: #7f8c8d;
+    color: white;
+}
+
+.collect-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+.auto-btn:hover:not(:disabled) {
+    background: #7f8c8d;
+}
+
+.expand-btn:hover:not(:disabled) {
+    background: #6c7b7d;
+}
+
+.auto-btn:disabled, .expand-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.simulator-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+@keyframes kidsRunning {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+}
+
+.homer-jump-game {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.game-area {
+    width: 350px;
+    height: 200px;
+    background: linear-gradient(135deg, #87CEEB, #98FB98);
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    border: 3px solid #333;
+}
+
+.purple-homer {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    bottom: 20px;
+    left: 50px;
+    transition: bottom 0.3s ease-in;
+}
+
+.mango {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    bottom: 30px;
+    left: 400px;
+}
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: #8B4513;
+    border-top: 3px solid #654321;
+}
+
+.jump-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 24px;
+    font-weight: 600;
+    background: linear-gradient(45deg, #9C27B0, #7B1FA2);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    margin-bottom: 15px;
+}
+
+.jump-btn:active {
+    transform: scale(0.95);
+}
+
+.jump-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.jump-stats {
+    text-align: center;
+    font-size: 16px;
+    color: #666;
+    font-weight: 600;
+}
+
+.pet-niko-container {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.niko-image-container {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.niko-image {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    user-select: none;
+}
+
+.niko-image-container:active {
+    transform: scale(0.95);
+}
+
+.pet-counter {
+    margin-bottom: 20px;
+}
+
+.pet-count-display {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.pet-progress {
+    width: 100%;
+    height: 20px;
+    background: #f0f0f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.pet-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #e91e63, #f06292);
+    transition: width 0.3s ease;
+}
+
+.pet-instructions {
+    font-size: 16px;
+    color: #666;
+    font-weight: 500;
+}
+
+.lyrics-challenge {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.lyrics-line {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.lyrics-input {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    text-align: center;
+    transition: border-color 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.lyrics-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.lyrics-image-container {
+    width: 200px;
+    height: 150px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.lyrics-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pandemonium-game {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.panic-crowd {
+    width: 300px;
+    height: 200px;
+    background: linear-gradient(135deg, #ff4757, #c44569);
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.panic-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.panic-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 24px;
+    font-weight: 600;
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.panic-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+.panic-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.panic-warning {
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.panic-warning p {
+    margin: 5px 0;
+}
+
+.stickman-battle {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.battle-arena {
+    width: 350px;
+    height: 200px;
+    background: linear-gradient(135deg, #87CEEB, #98FB98);
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    border: 3px solid #333;
+}
+
+.health-bars {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.health-bar {
+    width: 120px;
+    height: 20px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #fff;
+}
+
+.health-fill {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.player-health {
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+}
+
+.enemy-health {
+    background: linear-gradient(90deg, #f44336, #ff6b6b);
+}
+
+.battleground {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    width: 100%;
+    height: 100px;
+}
+
+.stickman {
+    position: absolute;
+    bottom: 50px;
+    font-size: 40px;
+    user-select: none;
+    transition: all 0.2s ease;
+}
+
+.player-stickman {
+    left: 50px;
+    filter: hue-rotate(120deg);
+}
+
+.enemy-stickman {
+    right: 50px;
+    filter: hue-rotate(240deg);
+}
+
+.battle-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.battle-btn {
+    padding: 12px 24px;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.battle-btn:active {
+    transform: scale(0.9);
+}
+
+#attack-btn {
+    background: linear-gradient(45deg, #f44336, #d32f2f);
+    color: white;
+}
+
+#jump-btn {
+    background: linear-gradient(45deg, #2196F3, #1976D2);
+    color: white;
+}
+
+.battle-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .captcha-container {
+        padding: 20px;
+    }
+    
+    .captcha-header h2 {
+        font-size: 20px;
+    }
+    
+    .image-grid {
+        grid-template-columns: 1fr;
+    }
+}
